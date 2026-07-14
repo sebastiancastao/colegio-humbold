@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Flow SEO | Colegio Alexander von Humboldt</title>
+<style>
+:root{
+  --ink:#142033;
+  --muted:#667085;
+  --line:#d9e0e8;
+  --paper:#fff;
+  --soft:#f4f6f9;
+  --blue:#174f91;
+  --blue-soft:#eaf2fb;
+  --green:#2f7d68;
+  --green-soft:#e9f5f1;
+  --amber:#a56b1f;
+  --amber-soft:#fbf2e7;
+  --red:#a64040;
+  --red-soft:#faecec;
+  --shadow:0 20px 60px rgba(21,35,52,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#edf1f5;color:var(--ink);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+a{color:inherit;text-decoration:none}
+header{
+  position:sticky;top:0;z-index:30;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 28px;background:rgba(255,255,255,.93);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)
+}
+.brand strong{display:block;font-size:14px}
+.brand span{display:block;font-size:12px;color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{padding:8px 10px;border-radius:8px;font-size:12px;color:var(--muted)}
+nav a:hover{background:var(--blue-soft);color:var(--blue)}
+main{max-width:1500px;margin:auto;padding:24px}
+.section{
+  background:var(--paper);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);margin-bottom:24px;overflow:hidden
+}
+.inner{padding:48px}
+.hero{
+  min-height:780px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--blue)
+}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--blue)}
+h1{font-size:56px;line-height:1.02;letter-spacing:-.05em;margin:22px 0;max-width:850px}
+h2{font-size:34px;letter-spacing:-.03em;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 8px}
+p{line-height:1.65}
+.lead{font-size:18px;color:var(--muted);max-width:780px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{padding:9px 13px;border:1px solid var(--line);border-radius:999px;font-size:12px;background:#fff}
+.hero-flow{
+  position:relative;min-height:560px;border:1px dashed #b5beca;border-radius:22px;
+  background:linear-gradient(180deg,#fbfcfd,#f2f5f8);padding:30px;overflow:hidden
+}
+.flow-svg{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+}
+.flow-svg path{
+  stroke:#9aa6b5;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round
+}
+.flow-node{
+  position:absolute;min-width:180px;max-width:210px;padding:16px;border-radius:15px;
+  border:1px solid var(--line);background:#fff;box-shadow:0 10px 24px rgba(21,35,52,.06);z-index:2
+}
+.flow-node small{font-size:10px;font-weight:800;color:var(--blue)}
+.flow-node h4{margin:8px 0 5px;font-size:15px}
+.flow-node p{font-size:11px;color:var(--muted);margin:0}
+.flow-node.entry{left:30px;top:225px}
+.flow-node.hub{left:275px;top:225px;border-color:var(--blue);background:var(--blue-soft)}
+.flow-node.level{right:30px;top:75px}
+.flow-node.process{right:30px;top:225px}
+.flow-node.contact{right:30px;top:375px;border-color:var(--green);background:var(--green-soft)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.section-head p{max-width:740px;color:var(--muted);margin:0}
+.personas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.persona{border:1px solid var(--line);border-radius:17px;padding:20px;background:#fff}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--blue-soft);margin-bottom:22px}
+.persona small{color:var(--blue);font-weight:800}
+.persona p{font-size:13px;color:var(--muted)}
+.persona ul{padding-left:18px;color:var(--muted);font-size:12px;line-height:1.7}
+.flow-board{overflow:auto;padding-bottom:10px}
+.canvas{
+  position:relative;min-width:1280px;min-height:760px;border:1px dashed #aeb8c7;
+  border-radius:20px;background:
+  linear-gradient(#eef2f6 1px,transparent 1px),
+  linear-gradient(90deg,#eef2f6 1px,transparent 1px),
+  #fbfcfd;
+  background-size:28px 28px
+}
+.lane-label{
+  position:absolute;left:18px;width:170px;padding:12px 14px;border-radius:12px;
+  font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line)
+}
+.l1{top:55px}.l2{top:220px}.l3{top:385px}.l4{top:550px}
+.lane-line{position:absolute;left:205px;right:18px;height:1px;background:#d7dee7}
+.ll1{top:165px}.ll2{top:330px}.ll3{top:495px}
+.node{
+  position:absolute;width:180px;min-height:90px;border-radius:14px;padding:14px;
+  border:1px solid var(--line);background:#fff;box-shadow:0 7px 20px rgba(21,35,52,.05)
+}
+.node small{display:block;font-size:10px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.node strong{font-size:13px;display:block}.node span{font-size:10px;color:var(--muted);display:block;margin-top:6px}
+.node.entry{border-color:var(--blue);background:var(--blue-soft)}
+.node.decision{width:150px;min-height:110px;transform:rotate(45deg);border-radius:12px;background:var(--amber-soft);border-color:#d6ad77}
+.node.decision .inside{transform:rotate(-45deg);text-align:center;padding:12px 4px}
+.node.cta{background:var(--green-soft);border-color:#82b9aa}
+.node.friction{background:var(--red-soft);border-color:#d69a9a}
+.connector{position:absolute;height:2px;background:#98a4b3;transform-origin:left center}
+.connector:after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid #98a4b3;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.note{position:absolute;font-size:10px;color:var(--muted);font-style:italic}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}.legend i{width:13px;height:13px;border-radius:4px;border:1px solid var(--line)}
+.journey-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.journey{border:1px solid var(--line);border-radius:18px;padding:22px}
+.journey-head{display:flex;justify-content:space-between;gap:10px}
+.journey-tag{font-size:10px;font-weight:800;color:var(--blue);background:var(--blue-soft);padding:6px 8px;border-radius:999px}
+.steps{display:grid;gap:10px;margin-top:18px}
+.step{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:start}
+.step-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:11px;font-weight:800}
+.step p{font-size:12px;color:var(--muted);margin:3px 0}
+.matrix{overflow:auto;border:1px solid var(--line);border-radius:15px}
+table{width:100%;border-collapse:collapse;min-width:980px}
+th,td{padding:13px 14px;border-bottom:1px solid var(--line);font-size:12px;text-align:left;vertical-align:top}
+th{background:#f3f6f9;color:#4f5b6b}
+.badge{display:inline-block;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:800}
+.badge.blue{background:var(--blue-soft);color:var(--blue)}
+.badge.green{background:var(--green-soft);color:var(--green)}
+.badge.red{background:var(--red-soft);color:var(--red)}
+.priority-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.priority{border:1px solid var(--line);border-radius:16px;padding:18px}
+.priority b{font-size:28px;color:var(--blue);display:block}
+.priority p{font-size:12px;color:var(--muted)}
+.footer{background:#111c2d;color:#fff;padding:36px;border-radius:18px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.footer p{color:#c7d0dc;max-width:850px}
+.footer strong{font-size:30px}
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr}.personas,.journey-grid,.priority-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  main{padding:10px}.inner{padding:24px}nav{display:none}h1{font-size:38px}.personas,.journey-grid,.priority-grid{grid-template-columns:1fr}
+  .hero-flow{min-height:760px}.flow-node{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin-bottom:18px;max-width:none}
+  .flow-svg{display:none}.footer{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><strong>Colegio Alexander von Humboldt</strong><span>User Flow SEO · Fase 1</span></div>
+  <nav>
+    <a href="#personas">Usuarios</a>
+    <a href="#flow">Flujo maestro</a>
+    <a href="#journeys">Recorridos</a>
+    <a href="#fricciones">Fricciones</a>
+    <a href="#prioridades">Prioridades</a>
+  </nav>
+</header>
+
+<main>
+  <section class="section">
+    <div class="inner hero">
+      <div>
+        <div class="eyebrow">Propuesta complementaria · User Flow</div>
+        <h1>Cómo cada usuario debe avanzar por el nuevo sitio.</h1>
+        <p class="lead">Este documento traduce la arquitectura SEO en recorridos reales: qué busca cada usuario, qué decisiones toma, qué páginas necesita y dónde debe producirse la conversión.</p>
+        <div class="meta">
+          <span class="chip">Familias nuevas</span>
+          <span class="chip">Familias actuales</span>
+          <span class="chip">Estudiantes</span>
+          <span class="chip">Alumni y comunidad</span>
+        </div>
+      </div>
+      <div class="hero-flow">
+        <svg class="flow-svg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+              <path d="M0,0 L10,5 L0,10 z" fill="#9aa6b5"></path>
+            </marker>
+          </defs>
+          <path d="M 215 273 L 275 273" marker-end="url(#arrowHead)"></path>
+          <path d="M 485 273 L 620 273 L 620 125 L 760 125" marker-end="url(#arrowHead)"></path>
+          <path d="M 485 273 L 760 273" marker-end="url(#arrowHead)"></path>
+          <path d="M 485 273 L 620 273 L 620 423 L 760 423" marker-end="url(#arrowHead)"></path>
+        </svg>
+        <div class="flow-node entry"><small>ENTRADA</small><h4>Google / Directo / Campaña</h4><p>El usuario llega con una intención concreta.</p></div>
+        <div class="flow-node hub"><small>ORIENTACIÓN</small><h4>Hub principal</h4><p>La arquitectura identifica la necesidad.</p></div>
+        <div class="flow-node level"><small>EXPLORAR</small><h4>Conocer un nivel</h4><p>Oferta académica y diferencial.</p></div>
+        <div class="flow-node process"><small>DECIDIR</small><h4>Proceso de admisión</h4><p>Requisitos, fechas y costos.</p></div>
+        <div class="flow-node contact"><small>CONVERTIR</small><h4>Contactar admisiones</h4><p>Formulario, llamada o visita.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="personas">
+    <div class="inner">
+      <div class="section-head">
+        <div><div class="eyebrow">01 · Usuarios principales</div><h2>Cuatro necesidades, cuatro recorridos</h2></div>
+        <p>La arquitectura debe responder de forma distinta según la intención. No todos los usuarios deben atravesar el mismo menú ni llegar al mismo CTA.</p>
+      </div>
+      <div class="personas">
+        <article class="persona"><div class="avatar"></div><small>PERSONA 01</small><h3>Familia nueva</h3><p>Evalúa el colegio y necesita reducir incertidumbre antes de contactar.</p><ul><li>Modelo educativo</li><li>Niveles</li><li>Costos y proceso</li><li>Visita o formulario</li></ul></article>
+        <article class="persona"><div class="avatar"></div><small>PERSONA 02</small><h3>Familia actual</h3><p>Busca información práctica y recurrente con el menor número de clics.</p><ul><li>Calendario</li><li>Servicios</li><li>Biblioteca</li><li>Contacto</li></ul></article>
+        <article class="persona"><div class="avatar"></div><small>PERSONA 03</small><h3>Estudiante</h3><p>Explora oportunidades académicas, extracurriculares e internacionales.</p><ul><li>Deportes</li><li>Intercambios</li><li>Bachillerato</li><li>Instituto BBZ</li></ul></article>
+        <article class="persona"><div class="avatar"></div><small>PERSONA 04</small><h3>Alumni / comunidad</h3><p>Busca mantener el vínculo con la institución y su historia.</p><ul><li>Alumni</li><li>Historias</li><li>Publicaciones</li><li>Eventos y contacto</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="inner">
+      <div class="section-head">
+        <div><div class="eyebrow">02 · Flujo maestro</div><h2>Mapa de interacción del nuevo sitio</h2></div>
+        <p>El flujo muestra cómo cada usuario entra, se orienta, toma decisiones y llega a una acción útil.</p>
+      </div>
+      <div class="flow-board">
+        <div class="canvas">
+          <div class="lane-label l1">Familia nueva</div>
+          <div class="lane-label l2">Familia actual</div>
+          <div class="lane-label l3">Estudiante</div>
+          <div class="lane-label l4">Alumni / comunidad</div>
+          <div class="lane-line ll1"></div><div class="lane-line ll2"></div><div class="lane-line ll3"></div>
+
+          <!-- Lane 1 -->
+          <div class="node entry" style="left:230px;top:45px"><small>ENTRADA</small><strong>Google / Campaña</strong><span>“colegio alemán Lima”, “admisión kindergarten”</span></div>
+          <div class="node" style="left:455px;top:45px"><small>LANDING</small><strong>Inicio o página de nivel</strong><span>Diferencial, reputación y propuesta académica.</span></div>
+          <div class="node decision" style="left:690px;top:35px"><div class="inside"><strong>¿Busca admisión?</strong></div></div>
+          <div class="node" style="left:900px;top:45px"><small>ORIENTACIÓN</small><strong>/admision/</strong><span>Selecciona tipo de ingreso.</span></div>
+          <div class="node cta" style="left:1100px;top:45px"><small>CONVERSIÓN</small><strong>/admision/contacto/</strong><span>Formulario, llamada o visita.</span></div>
+          <i class="connector" style="left:410px;top:92px;width:45px"></i>
+          <i class="connector" style="left:635px;top:92px;width:55px"></i>
+          <i class="connector" style="left:825px;top:92px;width:75px"></i>
+          <i class="connector" style="left:1080px;top:92px;width:20px"></i>
+
+          <!-- Lane 2 -->
+          <div class="node entry" style="left:230px;top:210px"><small>ENTRADA</small><strong>Acceso directo</strong><span>Busca una tarea práctica.</span></div>
+          <div class="node decision" style="left:475px;top:200px"><div class="inside"><strong>¿Qué necesita?</strong></div></div>
+          <div class="node" style="left:690px;top:190px"><small>UTILIDAD</small><strong>Calendario / servicios</strong><span>Información recurrente y visible.</span></div>
+          <div class="node cta" style="left:930px;top:210px"><small>RESULTADO</small><strong>Resolver sin fricción</strong><span>Máximo 2 clics desde inicio.</span></div>
+          <i class="connector" style="left:410px;top:257px;width:65px"></i>
+          <i class="connector" style="left:610px;top:257px;width:80px"></i>
+          <i class="connector" style="left:870px;top:257px;width:60px"></i>
+
+          <!-- Lane 3 -->
+          <div class="node entry" style="left:230px;top:375px"><small>ENTRADA</small><strong>Menú / Buscador</strong><span>Explora oportunidades.</span></div>
+          <div class="node" style="left:455px;top:375px"><small>EXPLORAR</small><strong>Vida Humboldt</strong><span>Extracurriculares, deportes e intercambios.</span></div>
+          <div class="node decision" style="left:700px;top:365px"><div class="inside"><strong>¿Académico o extracurricular?</strong></div></div>
+          <div class="node" style="left:930px;top:355px"><small>PROFUNDIZAR</small><strong>Bachillerato / BBZ</strong><span>Ruta académica o profesional.</span></div>
+          <div class="node cta" style="left:1120px;top:375px"><small>ACCIÓN</small><strong>Solicitar información</strong><span>Contacto o contenido relacionado.</span></div>
+          <i class="connector" style="left:410px;top:422px;width:45px"></i>
+          <i class="connector" style="left:635px;top:422px;width:65px"></i>
+          <i class="connector" style="left:835px;top:422px;width:95px"></i>
+          <i class="connector" style="left:1100px;top:422px;width:20px"></i>
+
+          <!-- Lane 4 -->
+          <div class="node entry" style="left:230px;top:540px"><small>ENTRADA</small><strong>Directo / Social</strong><span>Busca vínculo institucional.</span></div>
+          <div class="node" style="left:455px;top:540px"><small>HUB</small><strong>/comunidad/alumni/</strong><span>Acceso a historias y publicaciones.</span></div>
+          <div class="node" style="left:700px;top:540px"><small>CONTENIDO</small><strong>Historias / Klick</strong><span>Reputación y memoria institucional.</span></div>
+          <div class="node cta" style="left:940px;top:540px"><small>VÍNCULO</small><strong>Participar o contactar</strong><span>Actualizar datos, compartir historia o asistir.</span></div>
+          <i class="connector" style="left:410px;top:587px;width:45px"></i>
+          <i class="connector" style="left:635px;top:587px;width:65px"></i>
+          <i class="connector" style="left:880px;top:587px;width:60px"></i>
+
+          <span class="note" style="left:675px;top:145px">La admisión debe ser visible desde cualquier página estratégica.</span>
+          <span class="note" style="left:680px;top:310px">Las tareas recurrentes no deben esconderse dentro de estructuras institucionales.</span>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--blue-soft);border-color:var(--blue)"></i>Entrada</span>
+        <span><i style="background:#fff"></i>Página o acción</span>
+        <span><i style="background:var(--amber-soft);border-color:#d6ad77"></i>Decisión</span>
+        <span><i style="background:var(--green-soft);border-color:#82b9aa"></i>Conversión</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="journeys">
+    <div class="inner">
+      <div class="section-head">
+        <div><div class="eyebrow">03 · Recorridos prioritarios</div><h2>Tres user journeys críticos</h2></div>
+        <p>Estos son los recorridos que más impacto tienen sobre captación, experiencia y reputación.</p>
+      </div>
+      <div class="journey-grid">
+        <article class="journey">
+          <div class="journey-head"><h3>Admisión Kindergarten</h3><span class="journey-tag">Conversión</span></div>
+          <div class="steps">
+            <div class="step"><span class="step-num">1</span><div><strong>Entrada</strong><p>Google, campaña o recomendación.</p></div></div>
+            <div class="step"><span class="step-num">2</span><div><strong>Evaluación</strong><p>Kindergarten, proyecto educativo y campus.</p></div></div>
+            <div class="step"><span class="step-num">3</span><div><strong>Decisión</strong><p>Proceso, cronograma y costos.</p></div></div>
+            <div class="step"><span class="step-num">4</span><div><strong>Conversión</strong><p>Formulario o solicitud de visita.</p></div></div>
+          </div>
+        </article>
+        <article class="journey">
+          <div class="journey-head"><h3>Familia actual</h3><span class="journey-tag">Utilidad</span></div>
+          <div class="steps">
+            <div class="step"><span class="step-num">1</span><div><strong>Entrada directa</strong><p>Inicio o enlace guardado.</p></div></div>
+            <div class="step"><span class="step-num">2</span><div><strong>Acceso rápido</strong><p>Calendario, biblioteca o bienestar.</p></div></div>
+            <div class="step"><span class="step-num">3</span><div><strong>Resolución</strong><p>Información visible en 1–2 clics.</p></div></div>
+            <div class="step"><span class="step-num">4</span><div><strong>Contacto</strong><p>Solo cuando la página no resuelve la necesidad.</p></div></div>
+          </div>
+        </article>
+        <article class="journey">
+          <div class="journey-head"><h3>Instituto BBZ</h3><span class="journey-tag">Aspiracional</span></div>
+          <div class="steps">
+            <div class="step"><span class="step-num">1</span><div><strong>Descubrimiento</strong><p>Búsqueda de formación dual o Alemania.</p></div></div>
+            <div class="step"><span class="step-num">2</span><div><strong>Exploración</strong><p>Instituto BBZ y sistema dual.</p></div></div>
+            <div class="step"><span class="step-num">3</span><div><strong>Validación</strong><p>Beneficios, requisitos y oportunidades.</p></div></div>
+            <div class="step"><span class="step-num">4</span><div><strong>Acción</strong><p>Proceso de admisión especializado.</p></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fricciones">
+    <div class="inner">
+      <div class="section-head">
+        <div><div class="eyebrow">04 · Fricciones y soluciones</div><h2>Qué debe evitar el rediseño</h2></div>
+        <p>Los user flows permiten detectar problemas antes de diseñar pantallas o producir contenido.</p>
+      </div>
+      <div class="matrix">
+        <table>
+          <thead><tr><th>Fricción actual</th><th>Impacto</th><th>Solución en el nuevo flujo</th><th>Página implicada</th></tr></thead>
+          <tbody>
+            <tr><td>La admisión no funciona como un hub central.</td><td><span class="badge red">Alta</span></td><td>Crear una puerta de entrada única que derive por tipo de ingreso.</td><td><code>/admision/</code></td></tr>
+            <tr><td>Los usuarios deben interpretar URLs y menús históricos.</td><td><span class="badge red">Alta</span></td><td>Usar nombres comprensibles y rutas semánticas.</td><td>Todo el sitio</td></tr>
+            <tr><td>Información práctica mezclada con contenido institucional.</td><td><span class="badge blue">Media</span></td><td>Separar Vida Humboldt de Institución.</td><td><code>/vida-humboldt/</code></td></tr>
+            <tr><td>Costos, requisitos y cronogramas no siguen una secuencia.</td><td><span class="badge red">Alta</span></td><td>Presentarlos como pasos de decisión dentro del flujo de admisión.</td><td>Subrutas de admisión</td></tr>
+            <tr><td>Las páginas aspiracionales no conducen a una acción.</td><td><span class="badge blue">Media</span></td><td>Añadir CTAs contextuales hacia contacto o proceso.</td><td>Intercambios, BBZ, bachillerato</td></tr>
+            <tr><td>Familias actuales compiten con usuarios de captación.</td><td><span class="badge blue">Media</span></td><td>Crear accesos rápidos visibles y consistentes.</td><td>Header, inicio y Vida Humboldt</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prioridades">
+    <div class="inner">
+      <div class="section-head">
+        <div><div class="eyebrow">05 · Requisitos de UX</div><h2>Principios para implementar el user flow</h2></div>
+        <p>Estas reglas deben guiar wireframes, navegación, contenido y medición.</p>
+      </div>
+      <div class="priority-grid">
+        <article class="priority"><b>01</b><h3>CTA persistente</h3><p>“Admisión” debe permanecer visible en desktop y móvil desde las páginas de captación.</p></article>
+        <article class="priority"><b>02</b><h3>Máximo 2 clics</h3><p>Calendario, contacto, costos y requisitos deben resolverse con una navegación corta.</p></article>
+        <article class="priority"><b>03</b><h3>Decisiones explícitas</h3><p>Los hubs deben preguntar o mostrar claramente qué camino corresponde a cada usuario.</p></article>
+        <article class="priority"><b>04</b><h3>Medición por etapa</h3><p>Registrar entrada, exploración, clic en CTA, inicio de formulario y envío exitoso.</p></article>
+      </div>
+      <div class="footer" style="margin-top:28px">
+        <div><strong>Resultado esperado</strong><p>Una arquitectura que no solo organiza páginas, sino que conduce a cada usuario desde su intención inicial hasta una respuesta o conversión concreta.</p></div>
+        <span class="chip" style="background:#fff;color:#111c2d;border:none">User flow validado → Wireframes</span>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scrollytelling SEO | Colegio Alexander von Humboldt</title>
+<style>
+:root{
+  --ink:#142033;
+  --muted:#667085;
+  --line:#d9e0e8;
+  --paper:#ffffff;
+  --soft:#f4f6f9;
+  --blue:#174f91;
+  --blue-2:#2b6db1;
+  --blue-soft:#eaf2fb;
+  --green:#2d7a68;
+  --amber:#af7625;
+  --shadow:0 20px 60px rgba(21,35,52,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#eef2f6;
+  color:var(--ink);
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.progress{
+  position:fixed;top:0;left:0;height:4px;width:0;background:var(--blue);z-index:100;
+  transition:width .1s linear
+}
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 26px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(217,224,232,.9)
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand strong{display:block;font-size:14px}
+.brand span{display:block;font-size:12px;color:var(--muted)}
+.header-meta{font-size:12px;color:var(--muted)}
+.chapter-counter{
+  position:fixed;left:24px;bottom:24px;z-index:85;
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 8px 24px rgba(21,35,52,.08);
+  font-size:12px;color:var(--muted)
+}
+.chapter-counter strong{color:var(--blue);font-size:14px}
+.chapter-nav{
+  position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:80;
+  display:grid;gap:10px
+}
+.chapter-nav a{
+  width:10px;height:10px;border-radius:50%;background:#c3cbd6;border:2px solid transparent;
+  transition:.2s
+}
+.chapter-nav a.active{background:var(--blue);transform:scale(1.25)}
+.hero{
+  min-height:100vh;padding:120px 7vw 70px;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(43,109,177,.14),transparent 30%),
+    linear-gradient(180deg,#f8fafc,#eef2f6);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--blue)
+}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--blue)}
+h1{
+  font-size:clamp(42px,6vw,82px);line-height:.98;letter-spacing:-.055em;
+  max-width:980px;margin:24px 0
+}
+.hero p{font-size:19px;line-height:1.65;color:var(--muted);max-width:780px}
+.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{
+  padding:9px 13px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:12px
+}
+.hero-visual{
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;
+  box-shadow:var(--shadow);transform:rotate(1.5deg)
+}
+.browser{border:1px solid #bbc5d1;border-radius:16px;overflow:hidden;background:#fff}
+.browser-bar{
+  height:40px;border-bottom:1px solid var(--line);display:flex;align-items:center;
+  gap:6px;padding:0 12px
+}
+.dot{width:8px;height:8px;border-radius:50%;background:#c9d0d8}
+.urlbar{height:15px;background:#edf0f4;border-radius:8px;flex:1;margin-left:8px}
+.browser-body{padding:22px}
+.line{height:11px;border-radius:10px;background:#dfe5ec;margin:10px 0}
+.line.sm{width:30%}.line.md{width:60%}.line.lg{width:88%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.card-wire{height:110px;border:1px dashed #aeb8c7;border-radius:12px;background:#f8fafc}
+.scroll-cue{margin-top:34px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+.mouse{width:24px;height:38px;border:2px solid #8e99a7;border-radius:15px;position:relative}
+.mouse:after{content:"";width:3px;height:7px;background:#8e99a7;border-radius:5px;position:absolute;top:7px;left:50%;transform:translateX(-50%);animation:scroll 1.7s infinite}
+@keyframes scroll{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+@keyframes pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+
+.story{
+  position:relative;background:#fff;border-top:1px solid var(--line)
+}
+.story-grid{
+  display:grid;grid-template-columns:minmax(320px,.85fr) minmax(0,1.15fr);
+  max-width:1500px;margin:auto
+}
+.story-copy{padding:0 5vw}
+.step{
+  min-height:100vh;display:flex;align-items:center;padding:120px 0
+}
+.step-card{
+  position:relative;
+
+  max-width:540px;padding:28px;border:1px solid var(--line);border-radius:20px;
+  background:#fff;box-shadow:0 12px 38px rgba(21,35,52,.06);
+  opacity:.18;transform:translateY(50px) scale(.97);filter:blur(2px);transition:.7s cubic-bezier(.22,1,.36,1)
+}
+.step-card.active{opacity:1;transform:none;filter:none}
+.step-index{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.1em}
+.step-card h2{font-size:clamp(30px,4vw,54px);line-height:1.05;letter-spacing:-.04em;margin:14px 0}
+.step-card p{color:var(--muted);font-size:16px;line-height:1.7}
+.step-card strong{color:var(--ink)}
+.visual-stage{
+  position:sticky;top:0;height:100vh;display:grid;place-items:center;
+  padding:90px 4vw 40px;background:linear-gradient(180deg,#f5f7fa,#eef2f6);
+  border-left:1px solid var(--line)
+}
+.visual-frame{
+  width:min(760px,100%);min-height:610px;background:#fff;border:1px solid var(--line);
+  border-radius:24px;box-shadow:var(--shadow);padding:26px;position:relative;overflow:hidden
+}
+.scene{position:absolute;inset:26px;opacity:0;transform:translateY(30px) scale(.96);filter:blur(5px);transition:.75s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.scene.active{opacity:1;transform:none;filter:none;pointer-events:auto}
+.scene-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.scene-title h3{font-size:24px;margin:0}
+.tag{font-size:11px;font-weight:800;color:var(--blue);background:var(--blue-soft);padding:7px 10px;border-radius:999px}
+.issue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.issue{
+  border:1px solid var(--line);border-radius:16px;padding:18px;min-height:170px;
+  background:linear-gradient(180deg,#fff,#fafbfd)
+}
+.issue span{font-size:11px;font-weight:800;color:var(--blue)}
+.issue h4{margin:26px 0 8px;font-size:17px}
+.issue p{font-size:12px;color:var(--muted);line-height:1.55}
+.big-number{font-size:92px;line-height:1;font-weight:800;color:var(--blue);letter-spacing:-.07em}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.metric{border-top:3px solid var(--blue);padding-top:12px}
+.metric strong{display:block;font-size:34px}.metric span{font-size:12px;color:var(--muted)}
+.decision-box{
+  margin-top:22px;background:var(--blue);color:#fff;border-radius:18px;padding:24px
+}
+.decision-box p{color:#dce9f7;line-height:1.6;margin-bottom:0}
+.hub-wheel{
+  width:520px;height:520px;max-width:100%;margin:auto;position:relative
+}
+.hub-center{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:150px;height:150px;border-radius:50%;background:var(--blue);color:#fff;
+  display:grid;place-items:center;text-align:center;font-weight:800;padding:20px
+}
+.hub-node{
+  position:absolute;width:150px;min-height:112px;border:1px solid var(--line);
+  border-radius:18px;padding:16px;background:#fff;box-shadow:0 10px 25px rgba(21,35,52,.07)
+}
+.hub-node small{font-weight:800;color:var(--blue)}
+.hub-node h4{font-size:15px;margin:14px 0 6px}
+.hub-node p{font-size:11px;color:var(--muted);margin:0}
+.n1{left:50%;top:0;transform:translateX(-50%)}
+.n2{right:0;top:32%}
+.n3{right:10%;bottom:0}
+.n4{left:10%;bottom:0}
+.n5{left:0;top:32%}
+.tree{display:grid;gap:16px}
+.root{
+  width:180px;margin:auto;padding:16px;text-align:center;border:2px solid var(--blue);
+  border-radius:14px;background:var(--blue-soft);font-weight:800
+}
+.tree-line{height:26px;width:2px;background:#aeb8c7;margin:auto}
+.tree-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
+.tree-cols:before{content:"";position:absolute;left:10%;right:10%;top:-13px;height:1px;background:#aeb8c7}
+.tree-col{background:#fafbfd;border:1px solid var(--line);border-radius:12px;padding:10px}
+.tree-col h4{font-size:12px;color:var(--blue);margin:0 0 10px}
+.node{font-size:9px;padding:6px;border-left:2px solid #bbc5d1;background:#fff;margin:5px 0;overflow-wrap:anywhere}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.flow-item{
+  border:1px solid var(--line);border-radius:14px;padding:15px;min-height:150px;position:relative
+}
+.flow-item:not(:last-child):after{content:"→";position:absolute;right:-17px;top:45%;font-size:22px;color:#8e99a7;z-index:3}
+.flow-item small{font-size:10px;color:var(--blue);font-weight:800}
+.flow-item h4{font-size:15px;margin:20px 0 8px}
+.flow-item p{font-size:11px;color:var(--muted);line-height:1.5}
+.url-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-height:500px;overflow:auto;padding-right:6px}
+.url-row{
+  border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff
+}
+.url-row small{display:block;color:var(--blue);font-weight:800;margin-bottom:5px}
+.url-row code{font-size:11px;color:#344054;overflow-wrap:anywhere}
+.roadmap{display:grid;gap:10px}
+.road{
+  display:grid;grid-template-columns:80px 1fr 1.6fr;gap:14px;align-items:center;
+  border:1px solid var(--line);border-radius:14px;padding:14px
+}
+.road b{color:var(--blue)}
+.road span{font-size:12px;color:var(--muted)}
+.final{
+  min-height:100vh;padding:120px 7vw;display:grid;place-items:center;
+  background:#101b2c;color:#fff;text-align:center
+}
+.final-inner{max-width:980px}
+.final h2{font-size:clamp(40px,6vw,78px);line-height:1;letter-spacing:-.05em;margin:0 0 24px}
+.final p{font-size:18px;color:#c9d2df;line-height:1.7}
+.final-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:42px 0}
+.final-stat{border-top:1px solid #526074;padding-top:18px}
+.final-stat strong{font-size:48px;display:block}
+.final-stat span{font-size:12px;color:#aeb8c7}
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;padding-top:120px}.hero-visual{transform:none}
+  .story-grid{grid-template-columns:1fr}.visual-stage{position:relative;height:auto;min-height:720px;border-left:none;border-top:1px solid var(--line)}
+  .story-copy{order:2}.visual-stage{order:1}.step{min-height:auto;padding:38px 0}.step-card{
+  position:relative;
+opacity:1;transform:none}
+  .scene{position:relative;display:none;inset:auto}.scene.active{display:block}
+  .visual-frame{min-height:650px}.chapter-counter{
+  position:fixed;left:24px;bottom:24px;z-index:85;
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 8px 24px rgba(21,35,52,.08);
+  font-size:12px;color:var(--muted)
+}
+.chapter-counter strong{color:var(--blue);font-size:14px}
+.chapter-nav{display:none}
+}
+@media(max-width:700px){
+  .site-header{padding:10px 14px}.header-meta{display:none}.hero{padding:100px 20px 50px}.cards{grid-template-columns:1fr}
+  .story-copy{padding:0 20px}.visual-stage{padding:40px 14px}.visual-frame{min-height:760px;padding:18px}.scene{inset:18px}
+  .issue-grid,.metric-row,.flow,.final-stats{grid-template-columns:1fr}.hub-wheel{height:auto;display:grid;gap:10px}
+  .hub-center,.hub-node{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;width:100%;height:auto}
+  .tree-cols{grid-template-columns:1fr}.tree-cols:before{display:none}.url-list{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr}.flow-item:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-18px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="chapter-counter"><span>Capítulo</span><strong id="chapterNow">1</strong><span>de 7</span></div>
+
+<header class="site-header">
+  <div class="brand">
+    <div><strong>Colegio Alexander von Humboldt</strong><span>Arquitectura SEO · Fase 1</span></div>
+  </div>
+  <div class="header-meta">20 de marzo de 2026 · Scrollytelling estratégico</div>
+</header>
+
+<nav class="chapter-nav" aria-label="Capítulos">
+  <a href="#hero" class="active" data-target="hero"></a>
+  <a href="#story-1" data-target="story-1"></a>
+  <a href="#story-2" data-target="story-2"></a>
+  <a href="#story-3" data-target="story-3"></a>
+  <a href="#story-4" data-target="story-4"></a>
+  <a href="#story-5" data-target="story-5"></a>
+  <a href="#story-6" data-target="story-6"></a>
+  <a href="#final" data-target="final"></a>
+</nav>
+
+<section class="hero" id="hero">
+  <div>
+    <div class="eyebrow">Propuesta de arquitectura SEO · Fase 1</div>
+    <h1>De una web fragmentada a un núcleo digital con propósito.</h1>
+    <p>Esta propuesta reorganiza el sitio del Colegio Alexander von Humboldt alrededor de 5 pilares y 40 URLs estratégicas, priorizando claridad institucional, autoridad orgánica y captación de nuevas familias.</p>
+    <div class="meta-row">
+      <span class="chip">Cliente: Colegio Alexander von Humboldt</span>
+      <span class="chip">Dominio: colegio-humboldt.edu.pe</span>
+      <span class="chip">471 URLs actuales</span>
+      <span class="chip">40 URLs prioritarias</span>
+    </div>
+    <div class="scroll-cue"><span class="mouse"></span><span>Desplázate para recorrer la propuesta</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="browser">
+      <div class="browser-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="urlbar"></div></div>
+      <div class="browser-body">
+        <div class="line sm"></div><div class="line lg"></div><div class="line md"></div>
+        <div class="cards"><div class="card-wire"></div><div class="card-wire"></div><div class="card-wire"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-grid">
+    <div class="story-copy">
+      <article class="step" id="story-1" data-scene="scene-1">
+        <div class="step-card active">
+          <span class="step-index">CAPÍTULO 01</span>
+          <h2>La oportunidad no está en migrar más. Está en ordenar mejor.</h2>
+          <p>El sitio actual posee reputación y activos valiosos, pero su autoridad se distribuye entre páginas históricas, rutas técnicas y contenidos de bajo valor. La prioridad no es conservar todo: es definir qué merece ocupar el centro.</p>
+        </div>
+      </article>
+
+      <article class="step" id="story-2" data-scene="scene-2">
+        <div class="step-card">
+          <span class="step-index">CAPÍTULO 02</span>
+          <h2>471 URLs no equivalen a 471 oportunidades.</h2>
+          <p>El sitemap actual funciona como un volcado técnico. Además, omite páginas que sí atraen tráfico. La nueva arquitectura debe separar el contenido estratégico del ruido histórico.</p>
+        </div>
+      </article>
+
+      <article class="step" id="story-3" data-scene="scene-3">
+        <div class="step-card">
+          <span class="step-index">CAPÍTULO 03</span>
+          <h2>Cinco pilares para que familias y buscadores entiendan el colegio.</h2>
+          <p><strong>Institución, Propuesta Académica, Admisión, Vida Humboldt y Comunidad Extendida</strong> organizan la experiencia y convierten el sitio en una estructura legible, escalable y coherente.</p>
+        </div>
+      </article>
+
+      <article class="step" id="story-4" data-scene="scene-4">
+        <div class="step-card">
+          <span class="step-index">CAPÍTULO 04</span>
+          <h2>El mapa web deja de ser una lista y se convierte en una jerarquía.</h2>
+          <p>La página de inicio distribuye autoridad hacia los cinco hubs. Cada hub reúne páginas con una intención clara y rutas simples, sin parámetros ni duplicidad innecesaria.</p>
+        </div>
+      </article>
+
+      <article class="step" id="story-5" data-scene="scene-5">
+        <div class="step-card">
+          <span class="step-index">CAPÍTULO 05</span>
+          <h2>Admisión debe ser una experiencia guiada, no una búsqueda interna.</h2>
+          <p>El nuevo recorrido conduce a las familias desde la propuesta educativa hasta el formulario, resolviendo dudas sobre niveles, requisitos, cronogramas, costos y modalidades.</p>
+        </div>
+      </article>
+
+      <article class="step" id="story-6" data-scene="scene-6">
+        <div class="step-card">
+          <span class="step-index">CAPÍTULO 06</span>
+          <h2>Las 40 URLs conforman el núcleo de la Fase 1.</h2>
+          <p>Estas rutas concentran marca, captación, autoridad académica y experiencia institucional. El resto de las URLs deberá evaluarse en una segunda etapa.</p>
+        </div>
+      </article>
+
+      <article class="step" id="story-7" data-scene="scene-7">
+        <div class="step-card">
+          <span class="step-index">CAPÍTULO 07</span>
+          <h2>La secuencia de ejecución protege el SEO y evita retrabajos.</h2>
+          <p>Primero se valida la arquitectura. Después se planifican redirecciones, reglas técnicas, contenidos y la clasificación del inventario restante.</p>
+        </div>
+      </article>
+    </div>
+
+    <aside class="visual-stage">
+      <div class="visual-frame">
+        <div style="position:absolute;right:22px;bottom:18px;z-index:20;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px">
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 1.5s infinite"></span>
+          Continúa desplazándote
+        </div>
+        <div class="scene active" id="scene-1">
+          <div class="scene-title"><h3>Diagnóstico ejecutivo</h3><span class="tag">3 problemas</span></div>
+          <div class="issue-grid">
+            <div class="issue"><span>01</span><h4>Arquitectura desordenada</h4><p>Páginas estratégicas y técnicas conviven sin una jerarquía clara.</p></div>
+            <div class="issue"><span>02</span><h4>Sitemap no estratégico</h4><p>La cobertura técnica no representa las páginas que realmente generan tráfico.</p></div>
+            <div class="issue"><span>03</span><h4>URLs complejas</h4><p>Parámetros y rutas históricas fragmentan el rastreo y la autoridad.</p></div>
+          </div>
+        </div>
+
+        <div class="scene" id="scene-2">
+          <div class="scene-title"><h3>El problema de escala</h3><span class="tag">Priorizar</span></div>
+          <div class="big-number">471</div>
+          <p style="color:var(--muted);max-width:520px">URLs actuales que no deben migrarse automáticamente sin una evaluación estratégica.</p>
+          <div class="metric-row">
+            <div class="metric"><strong>112</strong><span>Páginas que atraen tráfico</span></div>
+            <div class="metric"><strong>79</strong><span>No aparecen en el sitemap actual</span></div>
+            <div class="metric"><strong>40</strong><span>Rutas prioritarias para la Fase 1</span></div>
+          </div>
+          <div class="decision-box"><strong>Decisión recomendada</strong><p>Reconstruir el sitio alrededor de un núcleo estratégico, en lugar de replicar la estructura histórica.</p></div>
+        </div>
+
+        <div class="scene" id="scene-3">
+          <div class="scene-title"><h3>5 pilares estratégicos</h3><span class="tag">Nueva lógica</span></div>
+          <div class="hub-wheel">
+            <div class="hub-center">Nuevo núcleo web</div>
+            <div class="hub-node n1"><small>01</small><h4>Institución</h4><p>Confianza, historia y reputación.</p></div>
+            <div class="hub-node n2"><small>02</small><h4>Propuesta Académica</h4><p>Niveles, calidad y diferenciación.</p></div>
+            <div class="hub-node n3"><small>03</small><h4>Admisión</h4><p>Captación y orientación.</p></div>
+            <div class="hub-node n4"><small>04</small><h4>Vida Humboldt</h4><p>Experiencia, servicios y comunidad.</p></div>
+            <div class="hub-node n5"><small>05</small><h4>Comunidad Extendida</h4><p>Alumni y publicaciones.</p></div>
+          </div>
+        </div>
+
+        <div class="scene" id="scene-4">
+          <div class="scene-title"><h3>Sitemap visual</h3><span class="tag">Jerarquía</span></div>
+          <div class="tree">
+            <div class="root">/ · Inicio</div>
+            <div class="tree-line"></div>
+            <div class="tree-cols">
+              <div class="tree-col"><h4>Institución</h4><div class="node">Bienvenida</div><div class="node">Nosotros</div><div class="node">Historia</div><div class="node">Campus</div><div class="node">Certificaciones</div></div>
+              <div class="tree-col"><h4>Académica</h4><div class="node">Kindergarten</div><div class="node">Primaria</div><div class="node">Secundaria</div><div class="node">Bachillerato</div><div class="node">Instituto BBZ</div></div>
+              <div class="tree-col"><h4>Admisión</h4><div class="node">Kindergarten</div><div class="node">Ingreso lateral</div><div class="node">Cronograma</div><div class="node">Costos</div><div class="node">Contacto</div></div>
+              <div class="tree-col"><h4>Vida Humboldt</h4><div class="node">Calendario</div><div class="node">Extracurriculares</div><div class="node">Bienestar</div><div class="node">Intercambios</div><div class="node">Proyectos</div></div>
+              <div class="tree-col"><h4>Comunidad</h4><div class="node">Alumni</div><div class="node">Historias</div><div class="node">Publicaciones</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene" id="scene-5">
+          <div class="scene-title"><h3>Ruta de conversión</h3><span class="tag">Admisión</span></div>
+          <div class="flow">
+            <div class="flow-item"><small>01</small><h4>Descubrir</h4><p>Inicio y propuesta académica.</p></div>
+            <div class="flow-item"><small>02</small><h4>Orientarse</h4><p>Hub de admisión por tipo de ingreso.</p></div>
+            <div class="flow-item"><small>03</small><h4>Resolver dudas</h4><p>Proceso, requisitos, costos y fechas.</p></div>
+            <div class="flow-item"><small>04</small><h4>Convertir</h4><p>Formulario específico y CTA visible.</p></div>
+            <div class="flow-item"><small>05</small><h4>Medir</h4><p>Eventos y objetivos de conversión.</p></div>
+          </div>
+        </div>
+
+        <div class="scene" id="scene-6">
+          <div class="scene-title"><h3>Núcleo de 40 URLs</h3><span class="tag">Fase 1</span></div>
+          <div class="url-list">
+            <div class="url-row"><small>Marca</small><code>/</code></div>
+            <div class="url-row"><small>Institución</small><code>/institucion/bienvenida/</code></div>
+            <div class="url-row"><small>Institución</small><code>/institucion/nosotros/</code></div>
+            <div class="url-row"><small>Institución</small><code>/institucion/historia/</code></div>
+            <div class="url-row"><small>Institución</small><code>/institucion/proyecto-educativo/</code></div>
+            <div class="url-row"><small>Institución</small><code>/institucion/campus/</code></div>
+            <div class="url-row"><small>Académica</small><code>/propuesta-academica/</code></div>
+            <div class="url-row"><small>Académica</small><code>/propuesta-academica/kindergarten/</code></div>
+            <div class="url-row"><small>Académica</small><code>/propuesta-academica/bachillerato/</code></div>
+            <div class="url-row"><small>Académica</small><code>/propuesta-academica/instituto-bbz/</code></div>
+            <div class="url-row"><small>Admisión</small><code>/admision/</code></div>
+            <div class="url-row"><small>Admisión</small><code>/admision/kindergarten/proceso/</code></div>
+            <div class="url-row"><small>Admisión</small><code>/admision/kindergarten/costos/</code></div>
+            <div class="url-row"><small>Admisión</small><code>/admision/ingreso-lateral/</code></div>
+            <div class="url-row"><small>Admisión</small><code>/admision/contacto/</code></div>
+            <div class="url-row"><small>Vida Humboldt</small><code>/vida-humboldt/calendario-escolar/</code></div>
+            <div class="url-row"><small>Vida Humboldt</small><code>/vida-humboldt/extracurriculares/</code></div>
+            <div class="url-row"><small>Vida Humboldt</small><code>/vida-humboldt/intercambios/</code></div>
+            <div class="url-row"><small>Comunidad</small><code>/comunidad/alumni/</code></div>
+            <div class="url-row"><small>Comunidad</small><code>/comunidad/publicaciones/</code></div>
+          </div>
+        </div>
+
+        <div class="scene" id="scene-7">
+          <div class="scene-title"><h3>Roadmap de implementación</h3><span class="tag">Orden de ejecución</span></div>
+          <div class="roadmap">
+            <div class="road"><b>01</b><strong>Validar arquitectura</strong><span>Alinear SEO, branding, gerencia y tecnología.</span></div>
+            <div class="road"><b>02</b><strong>Planificar redirecciones 301</strong><span>Proteger el tráfico y la autoridad existentes.</span></div>
+            <div class="road"><b>03</b><strong>Definir SEO técnico</strong><span>Hreflang, sitemap, robots, canonicals e indexación.</span></div>
+            <div class="road"><b>04</b><strong>Crear briefs de contenido</strong><span>Definir intención, módulos, mensajes y enlazado.</span></div>
+            <div class="road"><b>05</b><strong>Preparar la Fase 2</strong><span>Migrar, fusionar, redirigir o eliminar el resto.</span></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="final" id="final">
+  <div class="final-inner">
+    <div class="eyebrow" style="color:#8fbbe8">Resultado esperado</div>
+    <h2>Un sitio más claro, más autoritativo y mejor preparado para captar nuevas familias.</h2>
+    <p>La Fase 1 no busca conservar la complejidad heredada. Busca crear una base sólida para que cada sección tenga una función, cada URL una intención y cada recorrido un objetivo.</p>
+    <div class="final-stats">
+      <div class="final-stat"><strong>5</strong><span>Pilares estratégicos</span></div>
+      <div class="final-stat"><strong>40</strong><span>URLs del núcleo</span></div>
+      <div class="final-stat"><strong>1</strong><span>Arquitectura común para todos los equipos</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const steps = [...document.querySelectorAll('.step')];
+const scenes = [...document.querySelectorAll('.scene')];
+const navDots = [...document.querySelectorAll('.chapter-nav a')];
+const progress = document.getElementById('progress');
+const chapterNow = document.getElementById('chapterNow');
+
+const activateScene = (sceneId, stepEl) => {
+  scenes.forEach(s => s.classList.toggle('active', s.id === sceneId));
+  document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
+  stepEl.querySelector('.step-card').classList.add('active');
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      activateScene(entry.target.dataset.scene, entry.target);
+      const chapterIndex = steps.indexOf(entry.target) + 1;
+      chapterNow.textContent = chapterIndex;
+      navDots.forEach(dot => dot.classList.toggle('active', dot.dataset.target === entry.target.id));
+    }
+  });
+},{threshold:.55});
+
+steps.forEach(step => observer.observe(step));
+
+const sectionObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      navDots.forEach(dot=>dot.classList.toggle('active',dot.dataset.target===entry.target.id));
+    }
+  });
+},{threshold:.55});
+document.querySelectorAll('#hero,#final').forEach(el=>sectionObserver.observe(el));
+
+window.addEventListener('scroll',()=>{
+  const doc = document.documentElement;
+  const max = doc.scrollHeight - doc.clientHeight;
+  const value = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+  progress.style.width = value + '%';
+  const activeScene = document.querySelector('.scene.active');
+  if(activeScene){
+    const shift = Math.max(-10, Math.min(10, (value % 14) - 7));
+    activeScene.style.transform = `translateY(${shift * .35}px)`;
+  }
+});
+</script>
+</body>
+</html>
