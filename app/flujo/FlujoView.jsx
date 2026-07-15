@@ -206,7 +206,7 @@ export default function FlujoView() {
                 <ul>
                   <li>Modelo educativo</li>
                   <li>Niveles</li>
-                  <li>Costos y proceso</li>
+                  <li>Proceso educativo</li>
                   <li>Visita o formulario</li>
                 </ul>
               </article>

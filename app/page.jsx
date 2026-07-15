@@ -32,6 +32,16 @@ export default function Home() {
             </p>
             <span>Ver los user flows →</span>
           </Link>
+          <Link className="home-card" href="/mapa">
+            <small>Diagrama de nodos</small>
+            <h2>Mapa del sitio</h2>
+            <p>
+              La arquitectura completa como diagrama interactivo: del punto de
+              entrada a los cinco pilares estratégicos y las páginas del núcleo
+              de la Fase 1.
+            </p>
+            <span>Explorar el mapa →</span>
+          </Link>
         </div>
       </div>
     </main>
